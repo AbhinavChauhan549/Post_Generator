@@ -39,10 +39,11 @@ TAVILY_API_KEY=$env:TAVILY_API_KEY
         }
 
         stage('Stop Old Containers') {
-            steps {
-                bat 'docker compose down'
-            }
-        }
+    steps {
+        bat 'docker compose down --remove-orphans'
+        bat 'docker rm -f linkedin-backend linkedin-frontend 2>NUL || exit /b 0'
+    }
+}
 
         stage('Deploy Containers') {
             steps {
