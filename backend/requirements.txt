@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+langgraph
+langchain
+langchain-groq
+langchain-google-genai
+langchain-tavily
